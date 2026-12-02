@@ -52,8 +52,8 @@ The table shows mean valid prediction time in Lyapunov times. Each value is the 
 | Mamba-style | 2.77 | 1.20 | 0.69 | 0.50 |
 
 **What this shows:** with every model trained for 200 epochs (training-loss histories are in the result files), SynechismV23 had the longest valid prediction time in every regime.
-- **Against the Transformer and the Mamba-style baseline:** it wins 5 of 5 seeds in every regime. Under exponential sampling it lasts about 4× as long; both lose about 80% of their VPT from regular to exponential sampling.
-- **Against the LSTM, the strongest baseline:** it wins 5 of 5 seeds under regular sampling. Under uneven sampling the lead is small: 4 of 5 seeds per regime, 9–14% longer on average, 86–88 of 150 individual forecasts. Treating each seed as one data point (the conservative test, since forecasts within a seed share a trained model), the lead is **not yet statistically significant** (paired t over seed medians: p = 0.09 jitter, 0.10 half missing, 0.31 exponential; under exponential sampling the 95% bootstrap interval includes zero). More seeds are needed. Per-forecast Wilcoxon tests give smaller p-values but overstate independence. Against the Transformer and Mamba-style baselines the margins hold at the seed level too (p ≤ 0.003 in every regime). Full re-analysis: [`results/irregular_200ep/seed_level_stats.txt`](results/irregular_200ep/seed_level_stats.txt).
+- **Against the Transformer and the Mamba-style baseline:** it wins 5 of 5 seeds in every regime. These two baselines predict all future points at once, while SynechismV23 and the LSTM step forward through time, and under uneven sampling they also fit their training data less well. So this gap may come from decoding and training rather than from continuous time; a matched-decoding test (every model stepping forward) is next.
+- **Against the LSTM, the strongest baseline:** it wins 5 of 5 seeds under regular sampling. Under uneven sampling the lead is small: 4 of 5 seeds per regime, 9–14% longer on average, 86–88 of 150 individual forecasts. Treating each seed as one data point (the conservative test, since forecasts within a seed share a trained model), the lead is **not yet statistically significant** (paired t over seed medians: p = 0.09 jitter, 0.10 half missing, 0.31 exponential; under exponential sampling the 95% bootstrap interval includes zero). More seeds are needed. Per-forecast Wilcoxon tests give smaller p-values but overstate independence. Against the Transformer and Mamba-style baselines the seed-level differences are also large (p ≤ 0.003 in every regime), with the decoding caveat above. Full re-analysis: [`results/irregular_200ep/seed_level_stats.txt`](results/irregular_200ep/seed_level_stats.txt).
 
 **Caveats:**
 - **Degradation:** the LSTM is the least affected by uneven sampling (−14% from regular to exponential, against −43% for SynechismV23). SynechismV23 ranks highest because it starts much higher.
@@ -143,4 +143,4 @@ Every result gets reported, including:
 
 ---
 
-*SynechismCore · Paul E. Harris IV · Independent Researcher · October 2026 · MIT License*
+*SynechismCore · Paul E. Harris IV · Independent Researcher · November 2026 · MIT License*
