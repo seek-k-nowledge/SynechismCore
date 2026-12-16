@@ -8,6 +8,8 @@ MIT License · Target: arXiv preprint, then a 2027 workshop
 
 **Paper (v1.1.0, November 2026):** [*Continuous-Time Latent Dynamics for Long-Horizon Chaotic Forecasting under Irregular Sampling*](paper/Harris_2026_Continuous-Time_Latent_Dynamics_Irregular_Sampling.pdf) (PDF, 15 pages) · DOI: [10.5281/zenodo.23772387](https://doi.org/10.5281/zenodo.23772387) (always resolves to the latest version). v1.1.0 revises the statistics to treat each seed as one data point; the results are unchanged from v1.0.0.
 
+**Listed in:** [Awesome Irregular & Incomplete Time Series](https://github.com/JeremyChou28/Awesome-irregular-incomplete-time-series) (Year 2026 section), a curated research list maintained by Jianping Zhou.
+
 ---
 
 ## Overview
